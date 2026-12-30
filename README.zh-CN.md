@@ -1,10 +1,15 @@
 # VPS 基准测试工具集合
 
-[English](README.md) | 简体中文
+[English](README.md) | 简体中文 | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md)
 
 测试 VPS 的配置、CPU、磁盘、网络和 GPU。
 
-支持系统：Debian 10+、Ubuntu 18.04+、Rocky / AlmaLinux 8+（目前只在 Debian 13 x86_64 上实测过）。
+![Debian 10+](https://img.shields.io/badge/Debian-10%2B-A81D33?logo=debian&logoColor=white)
+![Ubuntu 18.04+](https://img.shields.io/badge/Ubuntu-18.04%2B-E95420?logo=ubuntu&logoColor=white)
+![Rocky Linux 8+](https://img.shields.io/badge/Rocky%20Linux-8%2B-10B981?logo=rockylinux&logoColor=white)
+![AlmaLinux 8+](https://img.shields.io/badge/AlmaLinux-8%2B-0F4266?logo=almalinux&logoColor=white)
+
+目前只在 Debian 13（x86_64）上实测过。
 
 - **大多数人只需要[一键测试](#一键测试推荐)**：一个脚本 `bench.sh`，覆盖常用测试。
 - **需要更细的测试时**，再看[单项工具](#单项工具可选)：它们各自独立，不依赖 `bench.sh`。

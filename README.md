@@ -1,10 +1,15 @@
 # VPS Benchmark Tool Collection
 
-English | [简体中文](README.zh-CN.md)
+English | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md)
 
 Test a VPS's specs, CPU, disk, network and GPU.
 
-Supported systems: Debian 10+, Ubuntu 18.04+, Rocky / AlmaLinux 8+ (so far tested only on Debian 13 x86_64).
+![Debian 10+](https://img.shields.io/badge/Debian-10%2B-A81D33?logo=debian&logoColor=white)
+![Ubuntu 18.04+](https://img.shields.io/badge/Ubuntu-18.04%2B-E95420?logo=ubuntu&logoColor=white)
+![Rocky Linux 8+](https://img.shields.io/badge/Rocky%20Linux-8%2B-10B981?logo=rockylinux&logoColor=white)
+![AlmaLinux 8+](https://img.shields.io/badge/AlmaLinux-8%2B-0F4266?logo=almalinux&logoColor=white)
+
+So far tested only on Debian 13 (x86_64).
 
 - **Most people only need the [one-click benchmark](#one-click-benchmark-recommended)**: a single script, `bench.sh`, that covers the common tests.
 - **For more detailed testing**, see the [individual tools](#individual-tools-optional). Each one works on its own, without `bench.sh`.
