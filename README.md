@@ -4,6 +4,23 @@ English | [简体中文](README.zh-CN.md)
 
 This document summarizes commonly used VPS performance testing scripts, covering CPU, disk, network, stress testing, and more. Works on Linux systems like Ubuntu/Debian/CentOS.
 
+# One-click benchmark
+```
+curl -fsSL -o bench.sh https://raw.githubusercontent.com/mikeyang01/Benchmark_script_for_VPS/master/bench.sh && bash bench.sh
+```
+Pick a test from the menu, or run one directly:
+
+| Test | Command | What it does |
+|---|---|---|
+| Specs | `bash bench.sh spec` | CPU, memory, disk, virtualization, location: check them against the plan you ordered. A few seconds |
+| Light | `bash bench.sh light` | System info, CPU, disk, network. 1–2 min, installs nothing |
+| Full | `bash bench.sh full` | Geekbench 5, stress-ng, fio, network, GPU. 10–20 min |
+| Network | `bash bench.sh network` | Latency, upload, and download from 5 regions. Up to ~700 MB of traffic |
+| CPU | `bash bench.sh cpu` | OpenSSL speed + Geekbench 5 |
+| GPU | `bash bench.sh gpu` | GPU detection + clpeak (OpenCL). Skipped if there is no GPU |
+
+`full` and `gpu` may install packages; add `--no-install` to prevent that. Geekbench publishes its result to a public page; add `--no-upload` to skip it.
+
 # CPU Benchmark script for VPS
 Execute benchmark testing automatically and show detailed results online. 
 Powered by Geekbench.<br>
@@ -28,7 +45,7 @@ Originally from https://raw.githubusercontent.com/sivel/speedtest-cli/master/spe
 ## How to run
 In the command line, paste the following and enter.
 ```
-curl -L https://rebrand.ly/speed-cli | python3 -
+curl -L https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py | python3 -
 ```
 Output:
 ```
@@ -47,15 +64,6 @@ Upload: 5.18 Mbit/s
 ---
 
 ## 🔧 General Benchmark Scripts
-
-### **LemonBench** – Comprehensive Benchmark Script  
-Supports CPU, memory, disk, network, and system information testing.
-
-```bash
-curl -fsL https://ilemonra.in/LemonBenchIntl | bash -s fast
-```
-
----
 
 ### **SuperBench** – Optimized for China Network  
 Suitable for testing speed from mainland China, disk I/O, and basic performance.

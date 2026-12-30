@@ -4,6 +4,23 @@
 
 本文档汇总了常用的 VPS 性能测试脚本，涵盖 CPU、磁盘、网络、压力测试等内容。适用于 Ubuntu / Debian / CentOS 等 Linux 系统。
 
+# 一键测试
+```
+curl -fsSL -o bench.sh https://raw.githubusercontent.com/mikeyang01/Benchmark_script_for_VPS/master/bench.sh && bash bench.sh
+```
+运行后在菜单中选择，也可以直接指定测试项：
+
+| 测试 | 命令 | 内容 |
+|---|---|---|
+| 配置核对 | `bash bench.sh spec` | CPU、内存、磁盘、虚拟化、机房位置，用来和购买的套餐对比，几秒完成 |
+| 轻度测试 | `bash bench.sh light` | 系统信息、CPU、磁盘、网络，约 1~2 分钟，不安装任何软件 |
+| 完整测试 | `bash bench.sh full` | Geekbench 5、stress-ng、fio、网络、GPU，约 10~20 分钟 |
+| 网络测试 | `bash bench.sh network` | 延迟、上传，以及 5 个地区的下载速度，最多消耗约 700 MB 流量 |
+| CPU 测试 | `bash bench.sh cpu` | OpenSSL 测速 + Geekbench 5 |
+| GPU 测试 | `bash bench.sh gpu` | 检测 GPU 并运行 clpeak（OpenCL），没有 GPU 时自动跳过 |
+
+`full` 和 `gpu` 可能会安装软件包，加 `--no-install` 可禁止安装。Geekbench 会把结果发布到公开网页，加 `--no-upload` 可跳过。
+
 # VPS CPU 跑分脚本
 自动执行基准测试并在线展示详细结果。  
 由 Geekbench 提供支持。<br>
@@ -28,7 +45,7 @@ curl -L -o gk5.sh https://raw.githubusercontent.com/mikeyang01/benchmark-script/
 ## 如何运行
 在命令行中粘贴以下命令并回车：
 ```
-curl -L https://rebrand.ly/speed-cli | python3 -
+curl -L https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py | python3 -
 ```
 输出示例：
 ```
@@ -48,15 +65,6 @@ Upload: 5.18 Mbit/s
 ---
 
 ## 🔧 通用基准测试脚本
-
-### **LemonBench** – 综合型基准测试脚本  
-支持 CPU、内存、磁盘、网络与系统信息检测。
-
-```bash
-curl -fsL https://ilemonra.in/LemonBenchIntl | bash -s fast
-```
-
----
 
 ### **SuperBench** – 面向中国网络优化  
 适合测试中国大陆方向测速、磁盘 I/O 与基础性能。
