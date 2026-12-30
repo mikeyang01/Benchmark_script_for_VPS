@@ -2,7 +2,9 @@
 
 [English](README.md) | 简体中文
 
-测试 VPS 的配置、CPU、磁盘、网络和 GPU，适用于 Ubuntu / Debian / CentOS 等 Linux 系统。
+测试 VPS 的配置、CPU、磁盘、网络和 GPU。
+
+支持系统：Debian 10+、Ubuntu 18.04+、Rocky / AlmaLinux 8+（目前只在 Debian 13 x86_64 上实测过）。
 
 - **大多数人只需要[一键测试](#一键测试推荐)**：一个脚本 `bench.sh`，覆盖常用测试。
 - **需要更细的测试时**，再看[单项工具](#单项工具可选)：它们各自独立，不依赖 `bench.sh`。

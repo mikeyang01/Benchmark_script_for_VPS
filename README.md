@@ -2,7 +2,9 @@
 
 English | [简体中文](README.zh-CN.md)
 
-Test a VPS's specs, CPU, disk, network and GPU. Works on Linux systems like Ubuntu/Debian/CentOS.
+Test a VPS's specs, CPU, disk, network and GPU.
+
+Supported systems: Debian 10+, Ubuntu 18.04+, Rocky / AlmaLinux 8+ (so far tested only on Debian 13 x86_64).
 
 - **Most people only need the [one-click benchmark](#one-click-benchmark-recommended)**: a single script, `bench.sh`, that covers the common tests.
 - **For more detailed testing**, see the [individual tools](#individual-tools-optional). Each one works on its own, without `bench.sh`.
