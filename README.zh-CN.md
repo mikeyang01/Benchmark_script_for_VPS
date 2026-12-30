@@ -2,12 +2,17 @@
 
 [English](README.md) | 简体中文
 
-本文档汇总了常用的 VPS 性能测试脚本，涵盖 CPU、磁盘、网络、压力测试等内容。适用于 Ubuntu / Debian / CentOS 等 Linux 系统。
+测试 VPS 的配置、CPU、磁盘、网络和 GPU，适用于 Ubuntu / Debian / CentOS 等 Linux 系统。
 
-# 一键测试
-```
+- **大多数人只需要[一键测试](#一键测试推荐)**：一个脚本 `bench.sh`，覆盖常用测试。
+- **需要更细的测试时**，再看[单项工具](#单项工具可选)：它们各自独立，不依赖 `bench.sh`。
+
+## 一键测试（推荐）
+
+```bash
 curl -fsSL -o bench.sh https://raw.githubusercontent.com/mikeyang01/Benchmark_script_for_VPS/master/bench.sh && bash bench.sh
 ```
+
 运行后在菜单中选择，也可以直接指定测试项：
 
 | 测试 | 命令 | 内容 |
@@ -21,73 +26,42 @@ curl -fsSL -o bench.sh https://raw.githubusercontent.com/mikeyang01/Benchmark_sc
 
 `full` 和 `gpu` 可能会安装软件包，加 `--no-install` 可禁止安装。Geekbench 会把结果发布到公开网页，加 `--no-upload` 可跳过。
 
-# VPS CPU 跑分脚本
-自动执行基准测试并在线展示详细结果。  
-由 Geekbench 提供支持。<br>
-适用于 Ubuntu、CentOS、Debian 等 Linux 系统。<br>
-非常适合测试 VPS、云服务器等场景。
-## 如何运行
-在命令行中粘贴以下命令并回车：
-```
-curl -L -o gk5.sh https://raw.githubusercontent.com/mikeyang01/benchmark-script/master/geekbench5.sh && bash gk5.sh
-```
-## 测试耗时多久？
-取决于 CPU 性能，通常约 1~5 分钟。
+## 单项工具（可选）
 
-## 示例结果
-<img src="https://github.com/mikeyang01/benchmark-script/blob/master/gb5-sample.jpg" width="300">
+已经跑过一键测试的话，标有“已包含”的工具不用再跑，除非你想自己调整参数。
 
-## Geekbench 5 测试项目  
-单核与多核：AES-XTS、文本压缩、图像压缩、导航、HTML5、SQLite、PDF 渲染、文本渲染、机器学习
+| 工具 | 用途 | 一键测试是否包含 |
+|---|---|---|
+| [Geekbench 5](#geekbench-5) | CPU 跑分 | 已包含（`cpu`、`full`） |
+| [stress-ng](#stress-ng) | CPU、内存、I/O 压力测试 | 部分包含（`full` 只压 CPU） |
+| [fio](#fio) | 磁盘 I/O 测试 | 已包含（`full`） |
+| [speedtest-cli](#speedtest-cli) | 测到最近的 Speedtest 节点的网速 | 不包含，`network` 用的是其他节点 |
+| [Ookla Speedtest CLI](#ookla-speedtest-cli) | Speedtest 官方命令行工具 | 不包含 |
+| [BestTrace](#besttrace) | 查看网络路由 | 不包含 |
+| [SuperBench](#superbench)、[YABS](#yabs) | 其他综合测试脚本 | 不包含，可作为替代 |
+| [GPU 网页测试](#gpu-网页测试) | 测试桌面电脑的显卡 | 不包含，在浏览器中运行 |
 
-# VPS 网络测速
-原始脚本来自 https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py<br>
-## 如何运行
-在命令行中粘贴以下命令并回车：
+### Geekbench 5
+
+自动下载并运行 Geekbench 5，约 1~5 分钟，结果会发布到公开网页。测试单核与多核性能，包括 AES-XTS、文本压缩、图像压缩、导航、HTML5、SQLite、PDF 渲染、文本渲染、机器学习。
+
+```bash
+curl -L -o gk5.sh https://raw.githubusercontent.com/mikeyang01/Benchmark_script_for_VPS/master/geekbench5.sh && bash gk5.sh
 ```
+
+<img src="https://raw.githubusercontent.com/mikeyang01/Benchmark_script_for_VPS/master/gb5-sample.jpg" width="300">
+
+### speedtest-cli
+
+自动选择延迟最低的节点，测试下载和上传速度。来自 [sivel/speedtest-cli](https://github.com/sivel/speedtest-cli)，需要 Python 3。
+
+```bash
 curl -L https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py | python3 -
 ```
-输出示例：
-```
-Retrieving speedtest.net configuration...
-Retrieving speedtest.net server list...
-Testing from Comcast Cable (x.x.x.x)...
-Selecting best server based on ping...
-Hosted by FiberCloud, Inc (Seattle, WA) [12.03 km]: 44.028 ms
-Testing download speed........................................
-Download: 32.29 Mbit/s
-Testing upload speed..........................................
-Upload: 5.18 Mbit/s
-```
 
-# 🧰 其他常见基准测试与诊断工具
+### Ookla Speedtest CLI
 
----
-
-## 🔧 通用基准测试脚本
-
-### **SuperBench** – 面向中国网络优化  
-适合测试中国大陆方向测速、磁盘 I/O 与基础性能。
-
-```bash
-bash <(curl -Lso- https://git.io/superbench)
-```
-
----
-
-### **YABS (Yet Another Benchmark Script)** – 极简风格  
-可快速测试磁盘 I/O、Geekbench 分数与网络带宽。
-
-```bash
-curl -sL yabs.sh | bash
-```
-
----
-
-## 🌐 网络性能工具
-
-### **Speedtest CLI** – 官方命令行工具  
-全球通用测速工具，提供上传、下载与延迟统计。
+Speedtest 官方命令行工具，提供上传、下载与延迟统计。安装后运行 `speedtest`。
 
 ```bash
 sudo apt-get install curl
@@ -95,11 +69,8 @@ curl -s https://packagecloud.io/install/repositories/ookla/speedtest-cli/script.
 sudo apt-get install speedtest
 ```
 
----
+### stress-ng
 
-## 🧠 CPU / 内存压力测试工具
-
-### **stress-ng** – CPU、内存与 I/O 压测工具  
 可配置压测类型与持续时间，用于稳定性测试。
 
 ```bash
@@ -107,11 +78,8 @@ sudo apt install -y stress-ng
 stress-ng --cpu 4 --io 2 --vm 2 --timeout 60s
 ```
 
----
+### fio
 
-## 💽 磁盘 I/O 测试工具
-
-### **fio** – 全功能磁盘基准测试工具  
 支持读写模式、I/O 深度、并发数等高级参数。
 
 ```bash
@@ -119,12 +87,9 @@ sudo apt install -y fio
 fio --name=test --size=1G --filename=testfile --bs=4k --rw=randrw --ioengine=libaio --iodepth=64 --runtime=60 --numjobs=4 --group_reporting
 ```
 
----
+### BestTrace
 
-## 🛰️ 可视化路由追踪工具
-
-### **BestTrace** – 可视化 traceroute 工具  
-支持 IP 地理定位，适合分析国际路由路径。
+可视化 traceroute 工具，支持 IP 地理定位，适合分析国际路由路径。
 
 ```bash
 wget https://cdn.ipip.net/17mon/besttrace4linux.zip
@@ -133,11 +98,24 @@ chmod +x besttrace
 ./besttrace -q 1 <ip-address>
 ```
 
----
+### SuperBench
 
-## 🎮 GPU 压力测试（网页版）
+面向中国网络优化，适合测试中国大陆方向测速、磁盘 I/O 与基础性能。
 
-基于 WebGL 的网页 GPU 压测工具，无需安装。  
-在浏览器中打开：[https://cznull.github.io/vsbm](https://cznull.github.io/vsbm)
+```bash
+bash <(curl -Lso- https://git.io/superbench)
+```
 
-<img src="https://raw.githubusercontent.com/mikeyang01/benchmark-script/master/gpu_stress_test.jpeg" width="300">
+### YABS
+
+极简风格，可快速测试磁盘 I/O、Geekbench 分数与网络带宽。
+
+```bash
+curl -sL yabs.sh | bash
+```
+
+### GPU 网页测试
+
+基于 WebGL，无需安装，在浏览器中打开：[https://cznull.github.io/vsbm](https://cznull.github.io/vsbm)
+
+<img src="https://raw.githubusercontent.com/mikeyang01/Benchmark_script_for_VPS/master/gpu_stress_test.jpeg" width="300">

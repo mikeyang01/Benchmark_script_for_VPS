@@ -2,12 +2,17 @@
 
 English | [简体中文](README.zh-CN.md)
 
-This document summarizes commonly used VPS performance testing scripts, covering CPU, disk, network, stress testing, and more. Works on Linux systems like Ubuntu/Debian/CentOS.
+Test a VPS's specs, CPU, disk, network and GPU. Works on Linux systems like Ubuntu/Debian/CentOS.
 
-# One-click benchmark
-```
+- **Most people only need the [one-click benchmark](#one-click-benchmark-recommended)**: a single script, `bench.sh`, that covers the common tests.
+- **For more detailed testing**, see the [individual tools](#individual-tools-optional). Each one works on its own, without `bench.sh`.
+
+## One-click benchmark (recommended)
+
+```bash
 curl -fsSL -o bench.sh https://raw.githubusercontent.com/mikeyang01/Benchmark_script_for_VPS/master/bench.sh && bash bench.sh
 ```
+
 Pick a test from the menu, or run one directly:
 
 | Test | Command | What it does |
@@ -21,108 +26,70 @@ Pick a test from the menu, or run one directly:
 
 `full` and `gpu` may install packages; add `--no-install` to prevent that. Geekbench publishes its result to a public page; add `--no-upload` to skip it.
 
-# CPU Benchmark script for VPS
-Execute benchmark testing automatically and show detailed results online. 
-Powered by Geekbench.<br>
-Works on Linux like Ubuntu, centOS, debian and etc.<br>
-Best for testing VPS, cloud server...
-## How to run
-In the command line, paste the following and enter.
-```
-curl -L -o gk5.sh https://raw.githubusercontent.com/mikeyang01/benchmark-script/master/geekbench5.sh && bash gk5.sh
-```
-## How long will the test cost?
-Depends on CPU, around 1~5 minutes
+## Individual tools (optional)
 
-## Sample results
-<img src="https://github.com/mikeyang01/benchmark-script/blob/master/gb5-sample.jpg" width="300">
+If you have run the one-click benchmark, you can skip the tools marked "Included" unless you want to change their settings.
 
-## Geekbench 5 Test Items  
-Single-Core & Multi-Core: AES-XTS, Text Compression, Image Compression, Navigation, HTML5, SQLite, PDF Rendering, Text Rendering, Machine Learning
+| Tool | Purpose | In the one-click benchmark? |
+|---|---|---|
+| [Geekbench 5](#geekbench-5) | CPU score | Included (`cpu`, `full`) |
+| [stress-ng](#stress-ng) | CPU, memory and I/O stress test | Partly (`full` stresses the CPU only) |
+| [fio](#fio) | Disk I/O test | Included (`full`) |
+| [speedtest-cli](#speedtest-cli) | Speed to the nearest Speedtest server | No, `network` uses other servers |
+| [Ookla Speedtest CLI](#ookla-speedtest-cli) | Official Speedtest command-line tool | No |
+| [BestTrace](#besttrace) | Show the network route | No |
+| [SuperBench](#superbench), [YABS](#yabs) | Other all-in-one scripts | No, these are alternatives |
+| [Web GPU test](#web-gpu-test) | Test a desktop graphics card | No, runs in a browser |
 
-# Network Speedtest for VPS
-Originally from https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py<br>
-## How to run
-In the command line, paste the following and enter.
+### Geekbench 5
+
+Downloads and runs Geekbench 5 in about 1–5 minutes and publishes the result to a public page. Tests single-core and multi-core performance: AES-XTS, Text Compression, Image Compression, Navigation, HTML5, SQLite, PDF Rendering, Text Rendering, Machine Learning.
+
+```bash
+curl -L -o gk5.sh https://raw.githubusercontent.com/mikeyang01/Benchmark_script_for_VPS/master/geekbench5.sh && bash gk5.sh
 ```
+
+<img src="https://raw.githubusercontent.com/mikeyang01/Benchmark_script_for_VPS/master/gb5-sample.jpg" width="300">
+
+### speedtest-cli
+
+Picks the server with the lowest latency, then tests download and upload speed. From [sivel/speedtest-cli](https://github.com/sivel/speedtest-cli); needs Python 3.
+
+```bash
 curl -L https://raw.githubusercontent.com/sivel/speedtest-cli/master/speedtest.py | python3 -
 ```
-Output:
-```
-Retrieving speedtest.net configuration...
-Retrieving speedtest.net server list...
-Testing from Comcast Cable (x.x.x.x)...
-Selecting best server based on ping...
-Hosted by FiberCloud, Inc (Seattle, WA) [12.03 km]: 44.028 ms
-Testing download speed........................................
-Download: 32.29 Mbit/s
-Testing upload speed..........................................
-Upload: 5.18 Mbit/s
-```
-# 🧰 Other Famous Benchmark & Testing Tools
 
----
+### Ookla Speedtest CLI
 
-## 🔧 General Benchmark Scripts
-
-### **SuperBench** – Optimized for China Network  
-Suitable for testing speed from mainland China, disk I/O, and basic performance.
-
-```bash
-bash <(curl -Lso- https://git.io/superbench)
-```
-
----
-
-### **YABS (Yet Another Benchmark Script)** – Minimalist Style  
-Quickly tests disk I/O, Geekbench scores, and network bandwidth.
-
-```bash
-curl -sL yabs.sh | bash
-```
-
----
-
-## 🌐 Network Performance Tools
-
-### **Speedtest CLI** – Official CLI Tool  
-Global speed test tool providing upload, download, and latency stats.
+The official Speedtest tool, with upload, download and latency stats. Run `speedtest` after installing.
 
 ```bash
 sudo apt-get install curl
 curl -s https://packagecloud.io/install/repositories/ookla/speedtest-cli/script.deb.sh | sudo bash
 sudo apt-get install speedtest
 ```
----
 
-## 🧠 CPU / Memory Stress Tools
+### stress-ng
 
-### **stress-ng** – CPU, Memory, and I/O Stress Test  
-Allows configurable stress types and duration for stability testing.
+Configurable stress types and duration for stability testing.
 
 ```bash
 sudo apt install -y stress-ng
 stress-ng --cpu 4 --io 2 --vm 2 --timeout 60s
 ```
 
----
+### fio
 
-## 💽 Disk I/O Test Tools
-
-### **fio** – Comprehensive Disk Benchmark Tool  
-Supports read/write modes, I/O depth, concurrency, and more.
+Supports read/write modes, I/O depth, concurrency and more.
 
 ```bash
 sudo apt install -y fio
 fio --name=test --size=1G --filename=testfile --bs=4k --rw=randrw --ioengine=libaio --iodepth=64 --runtime=60 --numjobs=4 --group_reporting
 ```
 
----
+### BestTrace
 
-## 🛰️ Visual Traceroute Tools
-
-### **BestTrace** – Visual Traceroute Utility  
-Supports IP geolocation and is ideal for analyzing international routing paths.
+Visual traceroute with IP geolocation, useful for analyzing international routes.
 
 ```bash
 wget https://cdn.ipip.net/17mon/besttrace4linux.zip
@@ -131,11 +98,24 @@ chmod +x besttrace
 ./besttrace -q 1 <ip-address>
 ```
 
----
+### SuperBench
 
-## 🎮 GPU Stress Test (Web-based)
+Optimized for China: tests speed to mainland China, disk I/O and basic performance.
 
-Web-based GPU stress test using WebGL, no installation needed.  
-Open your browser and visit: [https://cznull.github.io/vsbm](https://cznull.github.io/vsbm)
+```bash
+bash <(curl -Lso- https://git.io/superbench)
+```
 
-<img src="https://raw.githubusercontent.com/mikeyang01/benchmark-script/master/gpu_stress_test.jpeg" width="300">
+### YABS
+
+Minimalist script that quickly tests disk I/O, Geekbench scores and network bandwidth.
+
+```bash
+curl -sL yabs.sh | bash
+```
+
+### Web GPU test
+
+WebGL-based, nothing to install. Open in a browser: [https://cznull.github.io/vsbm](https://cznull.github.io/vsbm)
+
+<img src="https://raw.githubusercontent.com/mikeyang01/Benchmark_script_for_VPS/master/gpu_stress_test.jpeg" width="300">
